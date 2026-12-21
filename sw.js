@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dailyhub-v2-liquid';
+const CACHE_NAME = 'dailyhub-v3-revolut-glass';
 const ASSETS = [
   './',
   './index.html',
