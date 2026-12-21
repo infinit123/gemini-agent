@@ -6,7 +6,7 @@ const DEFAULT_DATA = {
   notes: [],
   expenses: [],
   settings: {
-    theme: 'light'
+    theme: 'dark'
   }
 };
 
@@ -21,7 +21,7 @@ export function loadData() {
       notes: Array.isArray(parsed.notes) ? parsed.notes : [],
       expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
       settings: {
-        theme: parsed.settings?.theme || 'light'
+        theme: parsed.settings?.theme || 'dark'
       }
     };
   } catch (err) {
@@ -68,7 +68,7 @@ export function importJSON(file) {
           habits: Array.isArray(parsed.habits) ? parsed.habits : [],
           notes: Array.isArray(parsed.notes) ? parsed.notes : [],
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-          settings: { theme: parsed.settings?.theme || 'light' }
+          settings: { theme: parsed.settings?.theme || 'dark' }
         };
         saveData(normalized);
         resolve(normalized);
