@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Klara">
+<meta name="theme-color" content="#eef1f6">
+<title>Klara</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+<div id="app">
+  <header><h1 id="title">Acum</h1><button data-a="settings" aria-label="Setări">⚙︎</button></header>
+  <main>
+    <section id="focus"></section>
+    <section id="inbox" hidden>
+      <form id="capture" class="card row"><input id="dump" placeholder="Ce ai în cap?" aria-label="Gând nou" maxlength="200" enterkeyhint="done" autocomplete="off"><button type="button" id="mic" aria-label="Dictează" hidden>🎙</button><button class="primary">Adaugă</button></form>
+      <div id="inboxList"></div>
+    </section>
+    <section id="ciclu" hidden></section>
+    <section id="seara" hidden></section>
+  </main>
+  <nav aria-label="Navigare"><a href="#focus">Acum</a><a href="#inbox">Inbox</a><a href="#ciclu">Ciclu</a><a href="#seara">Seara</a></nav>
+</div>
+<div id="calm" role="dialog" aria-modal="true" aria-label="Modul Sunt copleșit" hidden>
+  <div class="breath" aria-hidden="true"></div><p id="phase" aria-live="polite"></p>
+  <h2 id="micro"></h2>
+  <button data-a="micro">Altă micro-sarcină</button><button class="primary" data-a="exit">Ieși</button>
+</div>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
