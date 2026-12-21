@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vaultly" />
+  <title>Vaultly — Personal OS</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+</head>
+<body>
+  <div id="app" class="shell">
+    <aside class="sidebar" aria-label="Navigare principală">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        Vaultly
+      </div>
+      <nav id="nav-desktop"></nav>
+      <div class="sidebar-footer">
+        <button id="btn-theme" class="ghost-btn" type="button">Temă</button>
+        <button id="btn-cmd" class="ghost-btn" type="button">⌘K</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="view-title">Dashboard</h1>
+        <div class="topbar-actions">
+          <button id="btn-theme-mobile" class="ghost-btn mobile-only" type="button" aria-label="Schimbă tema">◐</button>
+          <button id="btn-quick-desktop" class="primary-btn desktop-only" type="button">+ Captură rapidă</button>
+        </div>
+      </header>
+      <section id="view-container" class="content" aria-live="polite"></section>
+    </main>
+
+    <nav id="nav-mobile" class="bottom-nav" aria-label="Navigare mobilă"></nav>
+    <button id="fab-quick" class="fab" type="button" aria-label="Captură rapidă">+</button>
+  </div>
+
+  <dialog id="quick-modal" class="modal">
+    <form method="dialog" id="quick-form">
+      <div class="modal-head">
+        <h3>Captură rapidă</h3>
+        <button value="cancel" class="ghost-btn" type="submit">✕</button>
+      </div>
+      <input id="quick-input" type="text" placeholder="Ex: -45 lei cafea, +500 avans, ITP 14.05.2027" autocomplete="off" />
+      <div id="quick-preview" class="preview">Scrie o sumă, o dată de expirare sau un task simplu.</div>
+      <menu>
+        <button value="cancel" class="ghost-btn">Anulează</button>
+        <button id="quick-save" value="default" class="primary-btn">Salvează</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
