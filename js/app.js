@@ -52,6 +52,9 @@ function navigate(routeName) {
     btn.classList.toggle('active', btn.dataset.route === routeName);
   });
 
+  viewContainer.style.animation = 'none';
+  void viewContainer.offsetWidth;
+  viewContainer.style.animation = '';
   route.render(viewContainer, { navigate, showToast, applyTheme });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
